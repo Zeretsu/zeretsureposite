@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Zeretsu</title>
+<meta name="description" content="Contact Zeretsu about a scent, an order or a drop. We reply within two working days.">
+<meta property="og:title" content="Contact | Zeretsu">
+<meta property="og:description" content="Contact Zeretsu about a scent, an order or a drop. We reply within two working days.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="bar"><span>Opening soon. Join the waitlist for the first drop.</span></div>
+<header class="hd">
+  <a class="logo" href="../">ZERETSU</a>
+  <nav class="nav" aria-label="Main"><a href="../#scents">Scents</a><a href="../about/">About</a><a href="../faq/">FAQ</a><a href="../contact/" aria-current="page">Contact</a></nav>
+</header>
+<main>
+<section class="pg"><div class="wrap two"><div><h1>Contact</h1><p class="intro">Questions about a scent, an order or a drop? Write to us and a real person will answer.</p>
+<dl><dt>Email</dt><dd><a data-mailto href="mailto:zeretsuco@gmail.com" data-bind="email">zeretsuco@gmail.com</a></dd>
+<dt>Replies</dt><dd data-bind="replyTime">We reply within 2 working days.</dd>
+<dt>About an order</dt><dd>Include your order number and the name you ordered under, so we can find it quickly.</dd>
+<dt>Faulty or damaged item</dt><dd>Send a photo with your order number. See the <a href="../returns/">returns policy</a>.</dd>
+<dt>Delivery questions</dt><dd>See the <a href="../shipping/">shipping page</a> and the <a href="../faq/">FAQ</a> first, they may answer it.</dd>
+</dl></div>
+<form class="cform" data-form="contact"><p class="msg" role="status"></p>
+<label for="c-n">Name</label><input id="c-n" name="name" autocomplete="name">
+<label for="c-e">Email</label><input id="c-e" type="email" name="email" autocomplete="email" required>
+<label for="c-m">Message</label><textarea id="c-m" name="message" rows="6" required></textarea>
+<input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit">Send message</button></form></div></section>
+</main>
+<footer class="ft">
+  <div class="co">
+    <p><b data-bind="name">Zeretsu</b><span data-if="companyNo">Company no. <span data-bind="companyNo"></span></span><span data-if="vat">VAT no. <span data-bind="vat"></span></span></p>
+    <p><a data-mailto href="mailto:zeretsuco@gmail.com" data-bind="email">zeretsuco@gmail.com</a></p>
+    <p>© <span id="y">2026</span> Zeretsu</p>
+  </div>
+  <nav aria-label="Footer"><a href="../shipping/">Shipping</a><a href="../returns/">Returns</a><a href="../faq/">FAQ</a><a href="../archive/">Archive</a><a href="../contact/">Contact</a></nav>
+</footer>
+<script src="../config.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>

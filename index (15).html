@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop | Zeretsu</title><meta name="description" content="Everything currently on sale from Zeretsu.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<style>.sp{padding:48px var(--pad);max-width:1200px;margin:0 auto}.sp h1{margin-bottom:28px}.sp .card img{aspect-ratio:3/4;object-fit:cover;width:100%;background:#151515}.sp .ph{aspect-ratio:3/4;background:#151515}.sp .btn{margin-top:14px;padding:12px 20px;font-size:16px}</style>
+</head><body>
+<header class="hd"><a class="logo" href="../">ZERETSU</a>
+<nav class="nav" aria-label="Main"><a href="../#scents">Scents</a><a href="../about/">About</a><a href="../faq/">FAQ</a><a href="../contact/">Contact</a></nav></header>
+<main class="sp"><h1>Shop</h1><div class="grid" id="shop"><p id="empty" style="color:var(--mute)">Loading…</p></div></main>
+<script src="../config.js"></script><script src="../site.js"></script>
+<script>
+window.ZERETSU_PRODUCTS.then(function (list) {
+  var g = document.getElementById("shop"); g.innerHTML = "";
+  if (!list.length) { g.innerHTML = '<p style="color:var(--mute)">Nothing on sale right now. <a href="../soon/">Join the waitlist</a>.</p>'; return; }
+  list.forEach(function (p) {
+    var d = document.createElement("div"); d.className = "card";
+    var img = p.image ? document.createElement("img") : document.createElement("div");
+    if (p.image) { img.src = p.image; img.alt = p.name; img.loading = "lazy"; } else img.className = "ph";
+    var h = document.createElement("h3"); h.textContent = p.name;
+    var t = document.createElement("p"); t.textContent = p.description;
+    var a = document.createElement("a"); a.className = "btn";
+    if (p.soldOut) { a.textContent = "Sold out"; a.setAttribute("aria-disabled", "true"); }
+    else {
+      a.href = "#"; a.textContent = "Buy now · " + "£" + (p.amount % 100 ? (p.amount / 100).toFixed(2) : p.amount / 100);
+      a.addEventListener("click", function (ev) {
+        ev.preventDefault(); if (a.dataset.busy) return; a.dataset.busy = "1"; var o = a.textContent; a.textContent = "One moment…";
+        fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ priceId: p.priceId, quantity: 1 }) })
+          .then(function (r) { return r.json(); }).then(function (x) { if (x.url) location.href = x.url; else throw new Error(x.error || "Couldn't start checkout."); })
+          .catch(function (e) { a.textContent = o; delete a.dataset.busy; alert(e.message); });
+      });
+    }
+    d.appendChild(img); d.appendChild(h); d.appendChild(t); d.appendChild(a); g.appendChild(d);
+  });
+});
+</script></body></html>
